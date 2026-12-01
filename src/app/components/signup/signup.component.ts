@@ -22,7 +22,6 @@ export class SignupComponent implements OnInit {
   }
 
   onSubmitRegister() {
-    console.log(this.userRegister);
 
     let dataRegister:any = {};
     let dataError:any = {};
