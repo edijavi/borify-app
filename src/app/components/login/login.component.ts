@@ -23,13 +23,10 @@ export class LoginComponent implements OnInit {
     this.identity = this._userService.getIndentity();
     this.token = this._userService.getToken();
 
-    console.log(this.identity);
-    console.log(this.token);
   }
 
 
   public onSubmit() {
-    console.log(this.user);
     // Conseguir los datos del usuario identificado
     let dataRegister:any = {};
     let dataError:any = {};
@@ -43,6 +40,7 @@ export class LoginComponent implements OnInit {
           alert('User not identified');
         } else {
           // Crear elemento en el localstorage para tener al usuario en sesión
+          delete identity.password;
           localStorage.setItem('identity', JSON.stringify(identity));
 
           // Conseguir el token para enviarselos a cada peticion http

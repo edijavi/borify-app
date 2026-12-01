@@ -37,7 +37,13 @@ export class UserService {
   }
 
   getIndentity(){
-    let identity = JSON.parse(localStorage.getItem('identity'));
+    const storedIdentity = localStorage.getItem('identity');
+    const identity = storedIdentity && storedIdentity !== 'undefined' ? JSON.parse(storedIdentity) : null;
+
+    if (identity && Object.prototype.hasOwnProperty.call(identity, 'password')) {
+      delete identity.password;
+      localStorage.setItem('identity', JSON.stringify(identity));
+    }
 
     if(identity != 'undefined'){
       this.identity = identity;
